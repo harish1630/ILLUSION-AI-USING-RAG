@@ -60,9 +60,7 @@ async def github_oauth_callback(
     user_id: Optional[str] = Query(None),
 ):
     """Handle GitHub OAuth callback, exchange code, and store credentials."""
-    frontend_redirect = f"{settings.FRONTEND_URL}/github"
-    if "localhost:5173" in frontend_redirect:
-        frontend_redirect = "http://localhost:3000/github"
+    frontend_redirect = f"{settings.FRONTEND_URL.rstrip('/')}/github"
 
     if error:
         logger.error(f"GitHub OAuth error: {error} - {error_description}")

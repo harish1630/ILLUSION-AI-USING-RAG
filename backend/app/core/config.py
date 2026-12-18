@@ -77,7 +77,7 @@ class Settings(BaseSettings):
     GITHUB_CLIENT_ID: Optional[str] = Field(default=None, description="GitHub OAuth App Client ID")
     GITHUB_CLIENT_SECRET: Optional[str] = Field(default=None, description="GitHub OAuth App Client Secret")
     GITHUB_REDIRECT_URI: str = Field(
-        default="http://localhost:8000/auth/github/callback",
+        default="http://localhost:8000/api/marketplace/callback/github",
         description="GitHub OAuth authorized redirect URI",
     )
     SESSION_SECRET: Optional[str] = Field(default=None, description="Session secret key")

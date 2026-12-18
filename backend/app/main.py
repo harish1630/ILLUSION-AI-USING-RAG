@@ -18,12 +18,12 @@ from app.routes.router import router as intelligent_router
 from app.routes.auth import router as auth_router
 try:
     from app.routes.mcp import router as mcp_router
-    from app.routes.github import router as github_router
+    from app.routes.github import router as github_router, github_oauth_callback
     from app.routes.marketplace import router as marketplace_router
     from app.mcp import mcp_manager
 except ImportError:
     from backend.app.routes.mcp import router as mcp_router
-    from backend.app.routes.github import router as github_router
+    from backend.app.routes.github import router as github_router, github_oauth_callback
     from backend.app.routes.marketplace import router as marketplace_router
     from backend.app.mcp import mcp_manager
 
@@ -91,8 +91,13 @@ app.include_router(intelligent_router, prefix="/api")
 app.include_router(marketplace_router)
 app.include_router(mcp_router)
 app.include_router(github_router)
-# Root callback alias for GitHub OAuth
-app.include_router(github_router, prefix="/auth/github", include_in_schema=False)
+# Root callback alias for GitHub OAuth (backward compatibility)
+app.add_api_route(
+    "/auth/github/callback",
+    github_oauth_callback,
+    methods=["GET"],
+    include_in_schema=False,
+)
 
 
 # Root health and info route
